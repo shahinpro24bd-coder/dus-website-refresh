@@ -895,3 +895,5 @@ html[lang="bn"] :is(.hero-kicker, .why-kicker) { font-weight: 600; font-size: 1.
 html[lang="bn"] :is(.btn, button) { font-weight: 600; }
 
 html[lang="bn"] .qn-brand-text { display: none; }
+html[lang="bn"] .qn-link { font-family: "Anek Bangla", "Noto Sans Bengali", sans-serif; font-size: 1.12rem; font-weight: 600; letter-spacing: 0; padding: .6rem .85rem; }
+html[lang="bn"] .qn-link .fa-chevron-down { font-family: "Font Awesome 5 Free"; font-weight: 900; }

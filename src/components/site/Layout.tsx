@@ -185,7 +185,7 @@ export function PageHeader({ title, crumb, image }: { title: string; crumb: stri
   return (
     <div
       className="container-fluid page-header py-5 mb-5"
-      style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(${image})`, backgroundPosition: "center" }}
+      style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(${image})`, backgroundPosition: "center 28%" }}
     >
       <div className="container py-5">
         <h1 className="display-1 text-white animated slideInDown">{tr(title)}</h1>
