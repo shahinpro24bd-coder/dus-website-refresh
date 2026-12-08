@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Site photos live in `public/media/`; field photos are registered once in `realPhotos` (src/lib/verified-reports.ts) with source credit. Why: provenance stays in one place and pages can avoid showing the same photo twice.
+- Every visible string goes through `tr()` from `useT()` (or the `T` component); the English text is the key and its Bangla lives in `src/lib/bn.ts`. Why: the nav language toggle must switch the whole site, and `src/test/i18n.test.ts` fails when a string has no Bangla.
+- The chosen language is a cookie read by `getLang` in the root loader. Why: the server sends the page already in that language, with no flash of English.
