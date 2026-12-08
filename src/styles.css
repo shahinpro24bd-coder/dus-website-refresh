@@ -893,3 +893,5 @@ html[lang="bn"] :is(.display-1, .display-5, .display-6, .hero-title, .sd-title, 
 html[lang="bn"] :is(.hero-kicker, .why-kicker, .why-vert, .svc-more-btn em, .hero-step span, .svc-num, .why-num, .aud-num, .prc-num, .aud-sub) { font-family: "Anek Bangla", "Noto Sans Bengali", sans-serif; letter-spacing: .5px; text-transform: none; }
 html[lang="bn"] :is(.hero-kicker, .why-kicker) { font-weight: 600; font-size: 1.15rem; }
 html[lang="bn"] :is(.btn, button) { font-weight: 600; }
+
+html[lang="bn"] .qn-brand-text { display: none; }
