@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.quote_requests IS 'Messages sent from the website contact form';
