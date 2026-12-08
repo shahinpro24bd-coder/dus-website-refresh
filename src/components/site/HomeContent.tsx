@@ -16,9 +16,9 @@ import aiCataract from "@/assets/activity-cataract.jpg";
 import aiGlaucoma from "@/assets/activity-glaucoma.jpg";
 import aiOpd from "@/assets/activity-friday-opd.jpg";
 // Each field photograph appears once on the home page.
-const hero1 = realPhotos.examination.image;
-const hero2 = realPhotos.baniachongEye.image;
-const hero3 = realPhotos.workshop.image;
+const hero1 = "/media/hero-eye-examination-ai.jpg"; // AI recreation of realPhotos.examination
+const hero2 = "/media/hero-baniachong-eye-test-ai.jpg"; // AI recreation of realPhotos.baniachongEye
+const hero3 = "/media/hero-mithamoin-workshop-ai.jpg"; // AI recreation of realPhotos.workshop
 const about1 = realPhotos.ashtagram.image;
 const about2 = realPhotos.speech.image;
 const childImg = realPhotos.child.image;
