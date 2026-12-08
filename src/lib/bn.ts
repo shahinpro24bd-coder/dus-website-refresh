@@ -829,4 +829,6 @@ export const bn: Record<string, string> = {
   "Ruposi Desh reported a DUS free eye camp at Ghagra Nafeul Ulum Husainia Madrasa in Mithamoin, opened by Founder & Executive Director Prof. Dr. Shaheen Reza Chowdhury. Seven eye specialists saw about 2,000 patients; 850 received free spectacles, 1,000 free medicines and 205 were selected for free cataract surgery at Dr. Sahid Eye Hospital, Habiganj.": "রূপসী দেশ জানিয়েছে, মিঠামইনের ঘাগড়া নাফেউল উলুম হুসাইনিয়া মাদ্রাসায় ডাসের বিনামূল্যে চক্ষু শিবির উদ্বোধন করেন প্রতিষ্ঠাতা ও নির্বাহী পরিচালক অধ্যাপক ডা. শাহীন রেজা চৌধুরী। ৭ জন চক্ষু বিশেষজ্ঞ প্রায় ২,০০০ রোগী দেখেন; ৮৫০ জন বিনামূল্যে চশমা, ১,০০০ জন বিনামূল্যে ওষুধ পান এবং ২০৫ জনকে হবিগঞ্জের ডা. সাহিদ চক্ষু হাসপাতালে বিনামূল্যে ছানি অপারেশনের জন্য বাছাই করা হয়।",
   "29 August 2025": "২৯ আগস্ট ২০২৫",
   "Ruposi Desh": "রূপসী দেশ",
+  "Explore": "আরও জানুন",
+  "More About Our Work": "আমাদের কাজ সম্পর্কে আরও",
 };

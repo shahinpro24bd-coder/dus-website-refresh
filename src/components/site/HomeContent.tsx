@@ -2,7 +2,7 @@ import { useT } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { company, services } from "@/lib/site";
-import { SectionTitle } from "@/components/site/Layout";
+import { SectionTitle, moreLinks } from "@/components/site/Layout";
 import { CtaBanner, Faq, Process, QuoteSection, ServicesGrid, WhoWeServe, WhyUs } from "@/components/site/Sections";
 
 import { T, Img, useEditable } from "@/lib/editable";
@@ -165,6 +165,25 @@ export function HomeContent() {
       <VerifiedReports showPhotos={false} />
 
       <ServicesGrid />
+      <section className="container-xxl py-5">
+        <div className="container">
+          <SectionTitle kicker="Explore" title="More About Our Work" />
+          <div className="row g-4">
+            {moreLinks.map((m) => (
+              <div className="col-md-4" key={m.to}>
+                <Link to={m.to} className="explore-card">
+                  <span className="explore-icon"><i className={`fa ${m.icon}`} /></span>
+                  <span className="explore-body">
+                    <strong>{tr(m.label)}</strong>
+                    <small>{tr(m.desc)}</small>
+                    <em>{tr("Read More")} <i className="fa fa-arrow-right" /></em>
+                  </span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       <WhyUs />
 
       {/* Project tabs */}

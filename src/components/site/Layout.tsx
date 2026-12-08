@@ -48,7 +48,7 @@ const navLinks = [
   { to: "/projects", label: "Activities" },
 ] as const;
 
-const moreLinks = [
+export const moreLinks = [
   { to: "/amc", label: "Free Cataract Surgery", desc: "Partner hospitals & how to apply", icon: "fa-eye" },
   { to: "/industries", label: "Who We Serve", desc: "Poor families, children & elderly", icon: "fa-users" },
   { to: "/journey", label: "Our Journey", desc: "OPD records, hospitals & AGM 2020", icon: "fa-route" },
