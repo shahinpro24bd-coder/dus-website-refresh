@@ -46,6 +46,12 @@ export const verifiedReports: VerifiedReport[] = [
     metrics: [{ value: "~1,300", label: "Patients seen at this camp", kind: "served" }, { value: "200", label: "Selected for surgery", kind: "selected" }],
   },
   {
+    id: "ghagra-mithamoin-2025", date: "29 August 2025", source: "Ruposi Desh", url: "https://ruposidesh.com/2025/08/29/মিঠামইনে-ডাসর-বিনামূল্য/",
+    title: "Free Eye Camp In Ghagra, Mithamoin",
+    summary: "Ruposi Desh reported a DUS free eye camp at Ghagra Nafeul Ulum Husainia Madrasa in Mithamoin, opened by Founder & Executive Director Prof. Dr. Shaheen Reza Chowdhury. Seven eye specialists saw about 2,000 patients; 850 received free spectacles, 1,000 free medicines and 205 were selected for free cataract surgery at Dr. Sahid Eye Hospital, Habiganj.",
+    metrics: [{ value: "~2,000", label: "Patients seen at this camp", kind: "served" }, { value: "205", label: "Selected for surgery", kind: "selected" }],
+  },
+  {
     id: "founder-profile-2025", date: "26 May 2025", source: "NewsBangla24", url: realPhotos.patients.url,
     title: "Eye Care For Haor Communities", photo: "patients",
     summary: "NewsBangla24 profiled DUS's founder and its work in Kishoreganj, Habiganj and Sunamganj, including the Anwar Hossain Free Friday clinic in Kalabagan. The report described roughly 35,000 free cataract operations under DUS arrangements, including lenses, medicines and spectacles. This is a newspaper-reported historical figure, not an independently audited or current total.",
