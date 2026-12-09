@@ -17,6 +17,9 @@ import { useRouterState } from "@tanstack/react-router";
 import { Toaster } from "@/components/ui/sonner";
 import { getLang } from "@/lib/lang.functions";
 import { LangProvider, useT } from "@/lib/i18n";
+import { ContentProvider } from "@/lib/editable";
+import { getPublicSiteContent } from "@/lib/content.functions";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   const tr = useT();
@@ -99,8 +102,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
-  // The saved language is read on the server so the page arrives already in it.
-  loader: async () => ({ lang: await getLang() }),
+  // Language and public content are loaded on the server so the first paint is complete.
+  loader: async () => {
+    const [lang, content] = await Promise.all([getLang(), getPublicSiteContent()]);
+    return { lang, content };
+  },
   staleTime: Infinity,
   shouldReload: false,
   shellComponent: RootShell,
@@ -126,8 +132,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { lang } = Route.useLoaderData();
+  const { lang, content } = Route.useLoaderData();
   const router = useRouter();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const bare = pathname === "/auth" || pathname.startsWith("/admin");
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [queryClient, router]);
   useEffect(() => {
     // Fetch every main page's code up front so menu clicks open instantly.
     const pages = ["/", "/about", "/services", "/projects", "/amc", "/industries", "/journey", "/contact"] as const;
@@ -139,12 +155,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <LangProvider initial={lang}>
-        <SiteLayout>
-          <Outlet />
-        </SiteLayout>
-        <Toaster richColors position="top-center" />
-      </LangProvider>
+      <ContentProvider value={content}>
+        <LangProvider initial={lang}>
+          {bare ? <Outlet /> : <SiteLayout><Outlet /></SiteLayout>}
+          <Toaster richColors position="top-center" />
+        </LangProvider>
+      </ContentProvider>
     </QueryClientProvider>
   );
 }

@@ -14,8 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_bootstrap: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+        }
+        Relationships: []
+      }
       quote_requests: {
         Row: {
+          admin_note: string | null
           company: string | null
           created_at: string
           details: string
@@ -26,9 +46,11 @@ export type Database = {
           phone: string
           property_type: string | null
           service: string
+          status: string
         }
         ComputedFields: never
         Insert: {
+          admin_note?: string | null
           company?: string | null
           created_at?: string
           details: string
@@ -39,8 +61,10 @@ export type Database = {
           phone: string
           property_type?: string | null
           service: string
+          status?: string
         }
         Update: {
+          admin_note?: string | null
           company?: string | null
           created_at?: string
           details?: string
@@ -51,6 +75,57 @@ export type Database = {
           phone?: string
           property_type?: string | null
           service?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      site_content: {
+        Row: {
+          key: string
+          kind: string
+          updated_at: string
+          updated_by: string | null
+          value_bn: string
+          value_en: string
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          kind?: string
+          updated_at?: string
+          updated_by?: string | null
+          value_bn?: string
+          value_en: string
+        }
+        Update: {
+          key?: string
+          kind?: string
+          updated_at?: string
+          updated_by?: string | null
+          value_bn?: string
+          value_en?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -59,10 +134,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      admin_setup_available: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      claim_first_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -189,6 +275,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

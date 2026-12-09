@@ -1,7 +1,7 @@
 import { useT } from "@/lib/i18n";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { company, services } from "@/lib/site";
+import { services } from "@/lib/site";
 import { SectionTitle, moreLinks } from "@/components/site/Layout";
 import { CtaBanner, Faq, Process, QuoteSection, ServicesGrid, WhoWeServe, WhyUs } from "@/components/site/Sections";
 
@@ -15,6 +15,7 @@ import aiEyeCamp from "@/assets/activity-eye-camp.jpg";
 import aiCataract from "@/assets/activity-cataract.jpg";
 import aiGlaucoma from "@/assets/activity-glaucoma.jpg";
 import aiOpd from "@/assets/activity-friday-opd.jpg";
+import { useCompany } from "@/lib/use-company";
 // Each field photograph appears once on the home page.
 const hero1 = "/media/hero-eye-examination-ai.jpg"; // AI recreation of realPhotos.examination
 const hero2 = "/media/hero-baniachong-eye-test-ai.jpg"; // AI recreation of realPhotos.baniachongEye
@@ -58,6 +59,7 @@ const audiences = [
 
 export function HomeContent() {
   const tr = useT();
+  const company = useCompany();
   const { edit, get, pick } = useEditable();
   const [i, setI] = useState(0);
   const [tab, setTab] = useState(0);

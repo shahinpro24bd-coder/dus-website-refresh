@@ -1,13 +1,15 @@
 import { useLang, useT } from "@/lib/i18n";
-import { T } from "@/lib/editable";
+import { T, Img, useContent } from "@/lib/editable";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { company, services } from "@/lib/site";
+import { services } from "@/lib/site";
+import { useCompany } from "@/lib/use-company";
 const logo = { url: "/media/dus_logo_clear.png" };
 
 
 export function Topbar() {
   const tr = useT();
+  const company = useCompany();
   return (
     <div className="container-fluid bg-dark p-0">
       <div className="row gx-0 d-none d-lg-flex">
@@ -91,6 +93,7 @@ export function LangToggle() {
 
 export function Navbar() {
   const tr = useT();
+  const company = useCompany();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const close = () => setOpen(false);
@@ -182,10 +185,11 @@ export function Navbar() {
 
 export function PageHeader({ title, crumb, image }: { title: string; crumb: string; image: string }) {
   const tr = useT();
+  const { get } = useContent();
   return (
     <div
       className="container-fluid page-header py-5 mb-5"
-      style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(${image})`, backgroundPosition: "center 28%" }}
+      style={{ backgroundImage: `linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), url(${get(image, image)})`, backgroundPosition: "center 28%" }}
     >
       <div className="container py-5">
         <h1 className="display-1 text-white animated slideInDown">{tr(title)}</h1>
@@ -211,6 +215,7 @@ export function SectionTitle({ kicker, title, k }: { kicker: string; title: stri
 
 export function Footer() {
   const tr = useT();
+  const company = useCompany();
   return (
     <div className="container-fluid bg-dark text-body footer ft-pro mt-5 pt-5 px-0">
       <span className="ft-glow" aria-hidden="true" />
@@ -274,6 +279,7 @@ export function Footer() {
 
 function BackToTop() {
   const tr = useT();
+  const company = useCompany();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 300);

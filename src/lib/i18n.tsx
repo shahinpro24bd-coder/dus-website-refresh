@@ -1,5 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { bn } from "@/lib/bn";
+import { useContentMap } from "@/lib/content-context";
+import { textKey } from "@/lib/content";
 
 export type Lang = "en" | "bn";
 export const LANG_COOKIE = "dus_lang";
@@ -20,6 +22,7 @@ const LangContext = createContext<Ctx>({ lang: "en", setLang() {}, tr: (s) => s 
 
 export function LangProvider({ initial, children }: { initial: Lang; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initial);
+  const content = useContentMap();
   const setLang = useCallback((l: Lang) => {
     // SameSite=None keeps the choice inside the embedded preview too.
     document.cookie = `${LANG_COOKIE}=${l}; path=/; max-age=31536000; SameSite=None; Secure`;
@@ -28,7 +31,12 @@ export function LangProvider({ initial, children }: { initial: Lang; children: R
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
-  const value = useMemo<Ctx>(() => ({ lang, setLang, tr: (s) => translate(lang, s) }), [lang, setLang]);
+  const tr = useCallback((s: string) => {
+    const saved = content[textKey(s)];
+    if (saved) return lang === "bn" ? saved.bn : saved.en;
+    return translate(lang, s);
+  }, [content, lang]);
+  const value = useMemo<Ctx>(() => ({ lang, setLang, tr }), [lang, setLang, tr]);
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
