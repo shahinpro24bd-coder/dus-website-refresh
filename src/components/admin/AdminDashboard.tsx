@@ -7,7 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { getAdminMessages, resetSiteContent, saveSiteContent, updateAdminMessage } from "@/lib/content.functions";
 import { imageFields, settingFields, textDefaults, defaultBangla } from "@/lib/content-schema";
 import { imageKey, textKey, type ContentKind, type ContentMap } from "@/lib/content";
-import { useContent, useContentMap } from "@/lib/editable";
+import { useContent } from "@/lib/editable";
+import { useContentMap } from "@/lib/content-context";
 import { useT } from "@/lib/i18n";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -47,7 +48,7 @@ export function AdminDashboard() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/auth", replace: true });
+    await navigate({ to: "/auth", search: { redirect: "/admin" }, replace: true });
   };
 
   if (access !== "allowed") {

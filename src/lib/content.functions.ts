@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
-import type { ContentMap } from "@/lib/content";
+import type { ContentKind, ContentMap } from "@/lib/content";
 
 function publicClient() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -21,7 +21,7 @@ function publicClient() {
 export const getPublicSiteContent = createServerFn({ method: "GET" }).handler(async (): Promise<ContentMap> => {
   const { data, error } = await publicClient().from("site_content").select("key, value_en, value_bn, kind").limit(5000);
   if (error) throw new Error("Could not load website content");
-  return Object.fromEntries((data ?? []).map((row) => [row.key, { en: row.value_en, bn: row.value_bn, kind: row.kind }]));
+  return Object.fromEntries((data ?? []).map((row) => [row.key, { en: row.value_en, bn: row.value_bn, kind: row.kind as ContentKind }]));
 });
 
 export const getAdminSetupAvailable = createServerFn({ method: "GET" }).handler(async (): Promise<boolean> => {
